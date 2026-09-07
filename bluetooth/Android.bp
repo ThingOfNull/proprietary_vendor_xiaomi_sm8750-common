@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libqti_bluetooth_audio_provider_registrar",
+    compile_multilib: "64",
+    srcs: ["ProviderRegistrar.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: [
+        "android.hardware.bluetooth.audio-impl-qti",
+        "liblog",
+    ],
+    vendor: true,
+}

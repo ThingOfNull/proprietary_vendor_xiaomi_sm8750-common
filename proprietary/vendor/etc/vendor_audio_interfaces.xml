@@ -14,6 +14,15 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
             method="registerService" mandatory="true"/>
     <library name = "paleventnotifierservice" libraryName="libpaleventnotifier.so"
             method="registerPalNotifierService" mandatory="false"/>
+    <!--
+    Register the QTI Bluetooth Audio provider before libaudiocorehal.qti pulls
+    in Xiaomi's AOSP-derived provider. Both publish the same default Binder
+    service, but only the QTI provider exposes the stock offload and vendor
+    codec capabilities.
+    -->
+    <library name="qtiBluetoothAudioProvider"
+            libraryName="libqti_bluetooth_audio_provider_registrar.so"
+            method="registerQtiBluetoothAudioProviderFactory" mandatory="false"/>
     <library name = "audiohal-qti" libraryName="libaudiocorehal.qti.so"
             method="registerServices" mandatory="true"/>
     <library name = "audiohal-default" libraryName="libaudiocorehal.default.so"

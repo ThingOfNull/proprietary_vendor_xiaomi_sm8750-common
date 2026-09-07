@@ -1,0 +1,385 @@
+// Recovery-only copies of the stock Qualcomm security stack and Xiaomi THP libraries.
+//
+// vendor/xiaomi/sm8750-common/Android.bp includes this file. Haotian's extract-files.py restores
+// that include after extract-utils regenerates Android.bp. Keep module names independent from the
+// normal vendor/ODM modules: these copies install in recovery /system and run in recovery domain.
+
+cc_defaults {
+    name: "haotian_recovery_prebuilt_defaults",
+    compile_multilib: "64",
+    recovery: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
+cc_prebuilt_binary {
+    name: "haotian-recovery-gatekeeper",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.gatekeeper-service-qti"],
+    stem: "android.hardware.gatekeeper-service-qti",
+    relative_install_path: "hw",
+    shared_libs: ["haotian-recovery-libqtigatekeeper"],
+}
+
+cc_prebuilt_binary {
+    name: "haotian-recovery-keymint",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti"],
+    stem: "android.hardware.security.keymint-service-qti",
+    relative_install_path: "hw",
+    shared_libs: [
+        "android.hardware.keymaster@4.0",
+        "android.hardware.security.keymint-V3-ndk",
+        "android.hardware.security.rkp-V3-ndk",
+        "android.hardware.security.secureclock-V1-ndk",
+        "android.hardware.security.sharedsecret-V1-ndk",
+        "haotian-recovery-libqtikeymint",
+        "libbase",
+        "libbinder_ndk",
+        "libcrypto",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libGPreqcancel",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libGPreqcancel.so"],
+    stem: "libGPreqcancel",
+    shared_libs: [
+        "haotian-recovery-libGPreqcancel_svc",
+        "haotian-recovery-libQSEEComAPI",
+        "haotian-recovery-libdiag",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libGPreqcancel_svc",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libGPreqcancel_svc.so"],
+    stem: "libGPreqcancel_svc",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libQSEEComAPI",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libQSEEComAPI.so"],
+    stem: "libQSEEComAPI",
+    shared_libs: [
+        "haotian-recovery-libminkdescriptor",
+        "haotian-recovery-libqcbor",
+        "libdmabufheap",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libdiag",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libdiag.so"],
+    stem: "libdiag",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libdrmfs",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libdrmfs.so"],
+    stem: "libdrmfs",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "haotian-recovery-libdiag",
+        "haotian-recovery-libseclog",
+        "libcutils",
+        "liblog",
+        "libutils",
+        "libxml2",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libdrmtime",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libdrmtime.so"],
+    stem: "libdrmtime",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "haotian-recovery-libdiag",
+        "haotian-recovery-libtime_genoff",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libgpt",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libgpt.so"],
+    stem: "libgpt",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libkeymasterdeviceutils",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libkeymasterdeviceutils.so"],
+    stem: "libkeymasterdeviceutils",
+    shared_libs: [
+        "haotian-recovery-libminkdescriptor",
+        "libcrypto",
+        "libcutils",
+        "libdmabufheap",
+        "libion",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libkeymasterutils",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libkeymasterutils.so"],
+    stem: "libkeymasterutils",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "libcrypto",
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libminkdescriptor",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libminkdescriptor.so"],
+    stem: "libminkdescriptor",
+    shared_libs: [
+        "haotian-recovery-libqcbor",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libops",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libops.so"],
+    stem: "libops",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "libbinder_ndk",
+        "libcutils",
+        "libdrm",
+        "liblog",
+        "libutils",
+        "vendor.qti.hardware.display.config-V7-ndk",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libqcbor",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcbor.so"],
+    stem: "libqcbor",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libqisl",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqisl.so"],
+    stem: "libqisl",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libqtigatekeeper",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/hw/libqtigatekeeper.so"],
+    stem: "libqtigatekeeper",
+    shared_libs: [
+        "android.hardware.gatekeeper-V1-ndk",
+        "haotian-recovery-libkeymasterdeviceutils",
+        "haotian-recovery-libqcbor",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libgatekeeper",
+        "libhardware",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libqtikeymint",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqtikeymint.so"],
+    stem: "libqtikeymint",
+    shared_libs: [
+        "android.hardware.keymaster@4.0",
+        "android.hardware.keymaster@4.1",
+        "android.hardware.security.keymint-V3-ndk",
+        "android.hardware.security.rkp-V3-ndk",
+        "android.hardware.security.secureclock-V1-ndk",
+        "android.hardware.security.sharedsecret-V1-ndk",
+        "haotian-recovery-libkeymasterdeviceutils",
+        "haotian-recovery-libkeymasterutils",
+        "haotian-recovery-libqcbor",
+        "libbase",
+        "libbinder_ndk",
+        "libcrypto",
+        "libcutils",
+        "libhidlbase",
+        "libkeymaster_messages",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-librpmb",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/librpmb.so"],
+    stem: "librpmb",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libseclog",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libseclog.so"],
+    stem: "libseclog",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libspl",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libspl.so"],
+    stem: "libspl",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libssd",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libssd.so"],
+    stem: "libssd",
+    shared_libs: [
+        "haotian-recovery-libQSEEComAPI",
+        "haotian-recovery-libdiag",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libtime_genoff",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libtime_genoff.so"],
+    stem: "libtime_genoff",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libtouchreport",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/odm/lib64/libtouchreport.so"],
+    stem: "libtouchreport",
+    shared_libs: ["liblog"],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libtouchreport_alg",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/odm/lib64/libtouchreport_alg.so"],
+    stem: "libtouchreport_alg",
+    shared_libs: ["liblog"],
+}
+
+cc_prebuilt_library_shared {
+    name: "haotian-recovery-libtouchreport_hal",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/odm/lib64/libtouchreport_hal.so"],
+    stem: "libtouchreport_hal",
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_binary {
+    name: "haotian-recovery-qseecomd",
+    defaults: ["haotian_recovery_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/qseecomd"],
+    stem: "qseecomd",
+    shared_libs: [
+        "haotian-recovery-libGPreqcancel",
+        "haotian-recovery-libQSEEComAPI",
+        "haotian-recovery-libdrmfs",
+        "haotian-recovery-libdrmtime",
+        "haotian-recovery-libgpt",
+        "haotian-recovery-libminkdescriptor",
+        "haotian-recovery-libops",
+        "haotian-recovery-libqisl",
+        "haotian-recovery-librpmb",
+        "haotian-recovery-libspl",
+        "haotian-recovery-libssd",
+        "libcutils",
+        "libdmabufheap",
+        "liblog",
+        "libutils",
+    ],
+}
