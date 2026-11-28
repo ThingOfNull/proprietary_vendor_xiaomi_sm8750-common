@@ -32686,4 +32686,3 @@ install_symlink {
     symlink_target: "/vendor/lib64/libmisoundfx_aidl_ext.so",
 }
 
-build = ["recovery-prebuilts.bp"]
