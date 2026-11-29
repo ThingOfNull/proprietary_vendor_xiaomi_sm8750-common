@@ -1637,7 +1637,6 @@ PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.misys.core.xml \
     vendor.xiaomi.hardware.quickcamera.xml \
     manifest_hypsys_system.xml \
-    AHBF-V3-service.xml \
     android.hardware.gnss-aidl-service-qti.xml \
     fod-aidl.xml \
     manifest_vendor.xiaomi.hardware.aidl.mtdservice.xml \
