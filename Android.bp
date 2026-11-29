@@ -24701,7 +24701,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "fingerprint.qcom_us",
+    name: "fingerprint.qcom_us.default",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -24709,7 +24709,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/odm/lib64/hw/fingerprint.qcom_us.so",
+                "proprietary/odm/lib64/hw/fingerprint.qcom_us.default.so",
             ],
             shared_libs: [
                 "libcutils",
